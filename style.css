@@ -20,7 +20,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     color: var(--text-color);
 }
 
@@ -79,6 +79,12 @@ body {
 
 .form-group input::placeholder {
     color: var(--placeholder-color);
+}
+
+.field-warning:not(:empty) {
+    margin-top: 8px;
+    color: #721C24;
+    font-size: 13px;
 }
 
 .phone-group {
