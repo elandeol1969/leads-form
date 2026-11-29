@@ -27,6 +27,26 @@ requisições. Não use uma chave secreta ou `service_role`: proteja os dados co
 RLS e permissões adequadas. Se o código já foi enviado ao GitHub, remover a
 chave do arquivo atual não a remove do histórico de commits.
 
+## Implantação na Vercel
+
+1. Nas variáveis de ambiente do projeto na Vercel, defina `SUPABASE_URL` com a
+   URL do projeto Supabase e `SUPABASE_ANON_KEY` com sua chave pública `anon`.
+   Selecione os ambientes de implantação desejados, inclusive Production.
+2. Publique estas alterações no repositório conectado e faça uma nova
+   implantação. O arquivo [vercel.json](vercel.json) executa
+   `node configurar.js --build` e publica a pasta `dist`; o comando gera
+   `config.local.js` a partir das variáveis de ambiente.
+3. Caso exista uma sobrescrita de Build Command ou Output Directory nas
+   configurações da Vercel, remova-a ou configure, respectivamente,
+   `node configurar.js --build` e `dist`. Após mudar variáveis ou configurações,
+   faça uma nova implantação.
+4. Verifique se `config.local.js` está acessível no endereço do site. Em seguida,
+   teste um cadastro e confirme o registro no Supabase.
+
+Essas variáveis são usadas no build; configurá-las isoladamente não disponibiliza
+a configuração ao navegador. A chave gerada no arquivo é pública: nunca use uma
+chave secreta ou `service_role`.
+
 ## Permitir cadastros no Supabase
 
 1. No painel do projeto Supabase usado pelo formulário, abra **SQL Editor**.

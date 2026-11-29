@@ -125,7 +125,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // 3. Configurações da API do Supabase
         const config = window.SUPABASE_CONFIG;
         if (!config || !config.url || !config.anonKey) {
-            showMessage('Configuração do Supabase ausente. Execute node configurar.js antes de abrir o formulário.', 'error');
+            showMessage('Configuração do Supabase ausente. Verifique a configuração local ou a implantação do site.', 'error');
             return;
         }
         const supabaseUrl = `${config.url}/rest/v1/Leads`;
